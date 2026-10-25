@@ -1,5 +1,6 @@
 package com.hulkhiretech.payment.controller;
 
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -25,6 +26,13 @@ public class PaymentController {
     public PaymentController(PaymentService paymentService, ObjectMapper objectMapper) {
         this.paymentService = paymentService;
         this.objectMapper = objectMapper;
+    }
+
+    @GetMapping
+    public String getPaymentStatus() {
+        String response = "Payment validation service is running";
+        log.info("Received payment status request: {}", response);
+        return response;
     }
 
     @PostMapping
