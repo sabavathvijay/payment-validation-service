@@ -37,12 +37,12 @@ public class PaymentController {
 
     @PostMapping
     public String createPayment(
-            @RequestBody PaymentReq paymentRequest,
-            @RequestHeader(name="incomingSign") String incomingSign) throws JsonProcessingException {
+            @RequestBody PaymentReq paymentRequest
+       ) throws JsonProcessingException {
 
         String paymentReq= objectMapper.writeValueAsString(paymentRequest);
 
-        String response = paymentService.createPayment(paymentReq, incomingSign);
+        String response = paymentService.createPayment(paymentReq);
         log.info("Received create payment request: {}", response);
 
         return response;

@@ -2,23 +2,39 @@ package com.hulkhiretech.payment.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.logout.LogoutFilter;
+
+import com.hulkhiretech.payment.security.HmacFilter;
+import com.hulkhiretech.payment.service.impl.HmacSHA256ServiceImpl;
+import com.hulkhiretech.payment.service.interfaces.HmacSHA256Service;
+import com.hulkhiretech.payment.util.JsonUtil;
 
 @Configuration
 @EnableWebSecurity
-public class Config {
+public class SecurityFilterChainConfig {
+
+
+   private final HmacSHA256Service hmacSHA256Service;
+
+   private final JsonUtil jsonUtil;
+
+    SecurityFilterChainConfig(HmacSHA256ServiceImpl hmacSHA256Service ,JsonUtil jsonUtil) {
+        this.hmacSHA256Service = hmacSHA256Service;
+        this.jsonUtil = jsonUtil;
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
+
+                .addFilterAfter(new HmacFilter(hmacSHA256Service,jsonUtil),LogoutFilter.class)
                 .authorizeHttpRequests(authorize -> authorize
                         .anyRequest().authenticated())
-                .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 

@@ -20,14 +20,11 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
-    public String createPayment(String paymentRequest, String incomingSign) {
-        log.info("====>>>Processing create payment request");
+    public String createPayment(String paymentRequest) {
 
         try {
            
             log.info("=====>paymentReq ====> : {}",paymentRequest);
-
-            hmacSHA256Service.verify(incomingSign, paymentRequest);
 
             return "Signature Matched \nThe Payment Done Successfully";
             
