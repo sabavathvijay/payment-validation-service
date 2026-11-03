@@ -7,7 +7,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.logout.LogoutFilter;
+import org.springframework.security.web.session.DisableEncodeUrlFilter;
 
+import com.hulkhiretech.payment.security.ExceptionHandlerFilter;
 import com.hulkhiretech.payment.security.HmacFilter;
 import com.hulkhiretech.payment.service.impl.HmacSHA256ServiceImpl;
 import com.hulkhiretech.payment.service.interfaces.HmacSHA256Service;
@@ -31,6 +33,7 @@ public class SecurityFilterChainConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
+                .addFilterAfter(new ExceptionHandlerFilter(jsonUtil),DisableEncodeUrlFilter.class)
 
                 .addFilterAfter(new HmacFilter(hmacSHA256Service,jsonUtil),LogoutFilter.class)
                 .authorizeHttpRequests(authorize -> authorize

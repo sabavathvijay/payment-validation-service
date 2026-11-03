@@ -41,6 +41,7 @@ public class HmacSHA256ServiceImpl implements HmacSHA256Service {
             return Base64.getEncoder().encodeToString(hash);
 
         } catch (Exception exception) {
+            
             throw new IllegalStateException("Failed to generate HMAC-SHA256", exception);
 
         }
@@ -53,7 +54,15 @@ public class HmacSHA256ServiceImpl implements HmacSHA256Service {
         boolean valid = generatedSign.equals(incomingSign);
 
         if (!valid) {
-            throw new SecurityException("Invalid HMAC-SHA256 signature");
+        
+            throw new IllegalStateException("Failed to generate HMAC-SHA256");
+
+            
+            // throw new ValidationException(
+            //         "10002",
+            //         "Signature verification failed",
+            //         org.springframework.http.HttpStatus.BAD_REQUEST);
+        
         }
     }
 
