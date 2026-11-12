@@ -1,8 +1,12 @@
 package com.hulkhiretech.payment.service.impl.validator;
 
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import com.hulkhiretech.payment.entity.MerchantPaymentRequestEntity;
+import com.hulkhiretech.payment.exception.ErrorResponseEnum;
+import com.hulkhiretech.payment.exception.ValidationException;
 import com.hulkhiretech.payment.pojo.PaymentReq;
 import com.hulkhiretech.payment.repository.BusinessValidatorRepository;
 
@@ -29,11 +33,14 @@ public class DuplicateTxnCheck implements BusinessRuleValidator {
         entity.setMerchantTxnReference(paymentRequest.getPayment().getMerchantTxnRef());
         entity.setTransactionRequest(paymentRequest.toString());
 
-
-
-        repository.save(entity);
-
-
+        try {
+            repository.save(entity);
+        } catch (DataIntegrityViolationException ex) {
+            throw new ValidationException(
+                    ErrorResponseEnum.DUPLICATE_TRANSACTION.getErrorCode(),
+                    ErrorResponseEnum.DUPLICATE_TRANSACTION.getErrorMessage(),
+                    HttpStatus.CONFLICT);
+        }
 
     }   
 

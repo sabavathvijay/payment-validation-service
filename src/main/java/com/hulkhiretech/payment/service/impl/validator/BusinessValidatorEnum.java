@@ -4,6 +4,7 @@ public enum BusinessValidatorEnum {
 
     CHECK1("DuplicateTxn",DuplicateTxnCheck.class),
     CHECK2("CHECK2",ValidatorCheck2.class);
+    
 
 
     public final String keyName;
