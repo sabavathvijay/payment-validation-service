@@ -51,8 +51,8 @@ public class PaymentController {
         // }
 
         String paymentReq = objectMapper.writeValueAsString(paymentRequest);
+        String response = paymentService.createPayment(paymentRequest);
 
-        String response = paymentService.createPayment(paymentReq);
         log.info("Received create payment request: {}", response);
 
         return response;

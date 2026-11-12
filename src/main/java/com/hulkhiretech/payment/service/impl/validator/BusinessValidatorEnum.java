@@ -1,10 +1,8 @@
 package com.hulkhiretech.payment.service.impl.validator;
 
-import javax.management.RuntimeErrorException;
-
 public enum BusinessValidatorEnum {
 
-    CHECK1("CHECK1",ValidatorCheck1.class),
+    CHECK1("DuplicateTxn",DuplicateTxnCheck.class),
     CHECK2("CHECK2",ValidatorCheck2.class);
 
 

@@ -2,6 +2,8 @@ package com.hulkhiretech.payment.service.impl.validator;
 
 import org.springframework.stereotype.Component;
 
+import com.hulkhiretech.payment.pojo.PaymentReq;
+
 import lombok.extern.slf4j.Slf4j;
 
 @Component 
@@ -9,10 +11,8 @@ import lombok.extern.slf4j.Slf4j;
 public class ValidatorCheck2 implements BusinessRuleValidator {
 
     @Override
-    public void validate(String paymentRequestString) {
-        if (paymentRequestString == null || paymentRequestString.isEmpty()) {
-            throw new IllegalArgumentException("Payment request string cannot be null or empty");
-        }
+    public void validate(PaymentReq paymentRequestString) {
+     
 
 
         log.info("ValidatorCheck2: Payment request string is valid: {}", paymentRequestString);
