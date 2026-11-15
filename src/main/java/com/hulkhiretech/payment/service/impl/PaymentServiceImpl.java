@@ -1,10 +1,7 @@
 package com.hulkhiretech.payment.service.impl;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
-import com.hulkhiretech.payment.exception.ErrorResponseEnum;
-import com.hulkhiretech.payment.exception.ValidationException;
 import com.hulkhiretech.payment.pojo.PaymentReq;
 import com.hulkhiretech.payment.service.impl.validator.RulesValidator;
 import com.hulkhiretech.payment.service.interfaces.PaymentService;
